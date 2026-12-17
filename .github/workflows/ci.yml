@@ -1,0 +1,20 @@
+name: C++ CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run C++ automated tests
+        run: |
+          mkdir -p build
+          g++ -std=c++14 -O2 -Wall -Wextra -Iinclude tests/test_suite.cpp -o build/test_suite
+          ./build/test_suite
+          g++ -std=c++14 -O2 -Wall -Wextra -Iinclude src/main.cpp -o build/demo_cli
+          ./build/demo_cli
